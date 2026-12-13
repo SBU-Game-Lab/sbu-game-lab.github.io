@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sugar Rush</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #171720; color: white; font: 16px system-ui, sans-serif; }
+    main { position: relative; width: min(100vw, 56.25vh); height: 100vh; margin: auto; }
+    @supports (height: 100dvh) { main { width: min(100vw, 56.25dvh); height: 100dvh; } }
+    canvas { display: block; width: 100%; height: 100%; outline: 0; touch-action: none; }
+    #status { position: absolute; inset: 45% 5% auto; text-align: center; }
+    #fullscreen { position: fixed; bottom: 8px; right: 8px; }
+    @media (max-aspect-ratio: 3/4) { #fullscreen { display: none; } }
+  </style>
+<link rel="stylesheet" href="../../assets/unity.css"><script>if (self !== top) document.documentElement.classList.add("embedded")</script>
+</head>
+<body>
+  <main>
+    <canvas id="unity-canvas" tabindex="0" aria-label="Sugar Rush"></canvas>
+    <div id="status" role="status">Loading…</div>
+  </main>
+  <button id="fullscreen" hidden>Full screen</button>
+  <script src="Build/b23dd96997961653e2825455633aac82.loader.js"></script>
+  <script>
+    const canvas = document.getElementById("unity-canvas");
+    const statusText = document.getElementById("status");
+    const fullscreen = document.getElementById("fullscreen");
+    createUnityInstance(canvas, {
+      dataUrl: "Build/ba739f2c962f0f39c6200bbb330679e7.data.unityweb",
+      frameworkUrl: "Build/779533e099c6d99cb3780735fd72fd2f.framework.js.unityweb",
+      codeUrl: "Build/9f82ab0aae3aab080b6d7c033a364a68.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "Fatemeh",
+      productName: "Sugar Rush",
+      productVersion: "1.0"
+    }, progress => { statusText.textContent = "Loading " + Math.round(progress * 100) + "%"; })
+    .then(() => {
+      statusText.hidden = true;
+      canvas.focus();
+      fullscreen.hidden = !document.fullscreenEnabled;
+      fullscreen.onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    }).catch(error => { statusText.textContent = String(error); });
+  </script>
+</body>
+</html>
