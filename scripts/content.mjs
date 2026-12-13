@@ -95,7 +95,7 @@ export const games = [
   {
     id: "arena",
     title: "Arena",
-    images: ["arena.png"],
+    images: ["arena.webp"],
     source: "https://github.com/Amirg03/SBU-AI-GameJam-Procedural-Arena",
     fa: {
       genre: "بقا و تیراندازی · هوش مصنوعی بازی",
@@ -113,25 +113,25 @@ export const games = [
   {
     id: "project-eclipse",
     title: "Project Eclipse",
-    images: ["eclipse.png"],
+    images: ["eclipse.webp"],
     source: "https://github.com/MohammadFarhadi/Project-Eclipse",
     fa: {
       genre: "پلتفرمر علمی‌تخیلی · همکاری دونفره",
       description: "دو مزدور در خرابه‌های سیارهٔ لامینیا دنبال یک شیء گمشده‌اند. معماها و نبردها با همکاری یک مبارز نزدیک‌زن و یک تیرانداز پیش می‌روند.",
-      controls: "برای بازی دونفره با یک کیبورد، بخش آفلاین را انتخاب کنید. بازیکن اول با A و D حرکت می‌کند و بازیکن دوم از جهت‌های کیبورد استفاده می‌کند.",
-      size: "",
+      controls: "برای بازی دونفره با یک کیبورد، Local Mode را انتخاب کنید. بازیکن اول با A/D حرکت می‌کند، با W می‌پرد و با S حمله می‌کند. بازیکن دوم با چپ/راست حرکت می‌کند، با بالا می‌پرد و با پایین حمله می‌کند.",
+      size: "حدود ۶۲ مگابایت برای بارگذاری اولیه",
     },
     en: {
       genre: "Sci-fi platformer · Two-player co-op",
       description: "Two mercenaries descend into the ruins of planet Laminia to retrieve a lost artifact. A melee fighter and a ranged shooter work together through puzzles and combat.",
-      controls: "Choose the offline mode for two players sharing a keyboard. Player one moves with A and D, and player two uses the arrow keys.",
-      size: "",
+      controls: "Choose Local Mode for two players sharing a keyboard. Player one moves with A/D, jumps with W, and attacks with S. Player two moves with Left/Right, jumps with Up, and attacks with Down.",
+      size: "About 62 MB to load",
     },
   },
   {
     id: "sugar-rush",
     title: "Sugar Rush",
-    images: ["sugar-kitchen.png", "sugar-teahouse.png", "sugar-yalda.webp"],
+    images: ["sugar-kitchen.webp", "sugar-teahouse.webp", "sugar-yalda.webp"],
     source: "https://github.com/Amirg03/Sugar-Rush",
     fa: {
       genre: "تیراندازی آرکید · عمودی",
@@ -149,7 +149,7 @@ export const games = [
   {
     id: "ashenheim",
     title: "Ashenheim",
-    images: ["ashenheim.png"],
+    images: ["ashenheim.webp"],
     source: "https://github.com/AliOmrani17/AP-GameProject",
     fa: {
       genre: "اکشن ماجراجویی · همکاری محلی",
@@ -163,7 +163,7 @@ export const games = [
   {
     id: "berserk-survivors",
     title: "Berserk Survivors",
-    images: ["berserk.png"],
+    images: ["berserk.webp"],
     source: "https://github.com/sadrayef/Berserk-Survivors",
     fa: {
       genre: "بقا در برابر موج‌ها · همکاری آنلاین",
@@ -177,7 +177,7 @@ export const games = [
   {
     id: "blade-and-bow",
     title: "Blade & Bow",
-    images: ["blade-and-bow.png"],
+    images: ["blade-and-bow.webp"],
     source: "https://github.com/ArtinAzodifar/ApFinal",
     fa: {
       genre: "پلتفرمر معمایی · همکاری دونفره",
@@ -192,7 +192,7 @@ export const games = [
 
 export const events = [
   {
-    date: "2025-12", image: "serious-games.png",
+    date: "2025-12", image: "serious-games.webp",
     fa: {
       month: "آذر ۱۴۰۴",
       title: "تجربه‌های طراحی و ساخت بازی‌های جدی",
@@ -205,7 +205,7 @@ export const events = [
     },
   },
   {
-    date: "2025-05", image: "qbox.png",
+    date: "2025-05", image: "qbox.webp",
     fa: {
       month: "خرداد ۱۴۰۴",
       title: "QBox و آشنایی با صنعت بازی‌سازی",
@@ -218,7 +218,7 @@ export const events = [
     },
   },
   {
-    date: "2025-04", image: "game-dev.png",
+    date: "2025-04", image: "game-dev.webp",
     fa: {
       month: "فروردین ۱۴۰۴",
       title: "صفر تا صد بازی‌سازی",
@@ -231,7 +231,7 @@ export const events = [
     },
   },
   {
-    date: "2023-07", image: "career-paths.png",
+    date: "2023-07", image: "career-paths.webp",
     fa: {
       month: "تیر ۱۴۰۲",
       title: "دوراهی دانشگاه و بازار کار",
@@ -249,10 +249,10 @@ export const competitions = {
   cs2: {
     date: "2026-11",
     photos: [
-      { file: "cs2-room.png", fa: "مسابقهٔ حضوری در دانشکده", en: "The campus tournament in progress" },
-      { file: "cs2-final.png", fa: "پوستر فینال Deadlock و BBY", en: "Grand final poster for Deadlock and BBY" },
-      { file: "cs2-player.png", fa: "بازیکنان در محل مسابقه", en: "Players at the tournament venue" },
-      { file: "cs2-poster.png", fa: "پوستر مسابقات CS2", en: "CS2 tournament poster" },
+      { file: "cs2-room.webp", fa: "مسابقهٔ حضوری در دانشکده", en: "The campus tournament in progress" },
+      { file: "cs2-final.webp", fa: "پوستر فینال Deadlock و BBY", en: "Grand final poster for Deadlock and BBY" },
+      { file: "cs2-player.webp", fa: "بازیکنان در محل مسابقه", en: "Players at the tournament venue" },
+      { file: "cs2-poster.webp", fa: "پوستر مسابقات CS2", en: "CS2 tournament poster" },
     ],
     fa: {
       month: "آبان ۱۴۰۵",

@@ -27,12 +27,11 @@ function renderSite() {
     const t = copy[lang], other = opposite(lang);
     const home = base + (homePath(lang) || "./");
     const alt = base + (slug ? playPath(other, slug) : (homePath(other) || "./"));
-    const nav = t.nav.map(([id, name]) => `<a href="${slug ? home : ""}#${id}">${e(name)}</a>`).join("");
+    const nav = t.nav.map(([id, name]) => `<a href="#${id}">${e(name)}</a>`).join("");
     return `<a class="skip" href="#content">${e(t.skip)}</a>
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="brand" href="${home}" aria-label="${e(t.brand)}">${logo(base, t.brand)}</a>
-    ${slug ? "" : `<nav class="site-nav" aria-label="${fa(lang) ? "بخش‌های سایت" : "Site sections"}">${nav}</nav>`}
+    <a class="brand" href="${home}" aria-label="${e(t.brand)}">${logo(base, t.brand)}</a>${slug ? "" : `\n    <nav class="site-nav" aria-label="${fa(lang) ? "بخش‌های سایت" : "Site sections"}">${nav}</nav>`}
     <a class="language" data-language href="${alt}" hreflang="${other}" lang="${other}" dir="${fa(other) ? "rtl" : "ltr"}">${e(t.switch)}</a>
   </div>
 </header>`;
@@ -177,7 +176,7 @@ ${footer(lang, base)}
         <ul class="jam-schedule">${t.jamSchedule.map(step => `<li>${e(step)}</li>`).join("")}</ul>
         <div class="jam-follow"><p>${e(t.jamGame)}</p>${cta("#arena", t.jamLink, "action-secondary")}</div>
       </div>
-      ${lightboxLink(lang, base, "game-jam.png", t.jam, "jam", "jam-poster")}
+      ${lightboxLink(lang, base, "game-jam.webp", t.jam, "jam", "jam-poster")}
     </div>
   </section>
   <section class="shell section" id="events" aria-labelledby="events-heading">
@@ -192,7 +191,7 @@ ${footer(lang, base)}
         <div class="tournament-body"><div class="event-meta"><time datetime="${competitions.cs2.date}">${e(cs.month)}</time><span>${e(cs.format)}</span></div><h3>${e(cs.title)}</h3><p class="summary">${e(cs.description)}</p></div>
       </article>
       <article class="tournament-card">
-        ${lightboxLink(lang, base, "dota.png", dota.title, "dota", "dota-poster")}
+        ${lightboxLink(lang, base, "dota.webp", dota.title, "dota", "dota-poster")}
         <div class="tournament-body"><div class="event-meta"><time datetime="${competitions.dota.date}">${e(dota.month)}</time><span>${e(dota.format)}</span></div><h3>${e(dota.title)}</h3><p class="summary">${e(dota.description)}</p></div>
       </article>
     </div>
