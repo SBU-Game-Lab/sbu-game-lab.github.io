@@ -1,247 +1,187 @@
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-import { fileURLToPath } from "node:url";
-import { channels, copy, games, events, competitions } from "./content.mjs";
-
-function renderSite() {
-  const root = fileURLToPath(new URL("../", import.meta.url));
-  const canonical = "https://sbu-game-lab.github.io/";
-  const e = value => String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-  })[char]);
-  const hasDemo = id => existsSync(join(root, "runtime", id, "index.html"));
-  const homePath = lang => lang === "en" ? "en/" : "";
-  const playPath = (lang, id) => `${homePath(lang)}play/${id}/`;
-  const opposite = lang => lang === "fa" ? "en" : "fa";
-  const fa = lang => lang === "fa";
-
-  function img(base, file, alt, attrs = "") {
-    return `<img src="${base}assets/images/${file}" alt="${e(alt)}"${attrs ? ` ${attrs}` : ""}>`;
-  }
-
-  function logo(base, name) {
-    return `<span class="brand-mark" aria-hidden="true">${img(base, "logo.png", "", 'width="46" height="46"')}</span><span>${e(name)}</span>`;
-  }
-
-  function header(lang, base, slug = "") {
-    const t = copy[lang], other = opposite(lang);
-    const home = base + (homePath(lang) || "./");
-    const alt = base + (slug ? playPath(other, slug) : (homePath(other) || "./"));
-    const nav = t.nav.map(([id, name]) => `<a href="#${id}">${e(name)}</a>`).join("");
-    return `<a class="skip" href="#content">${e(t.skip)}</a>
-<header class="site-header">
-  <div class="shell header-inner">
-    <a class="brand" href="${home}" aria-label="${e(t.brand)}">${logo(base, t.brand)}</a>${slug ? "" : `\n    <nav class="site-nav" aria-label="${fa(lang) ? "بخش‌های سایت" : "Site sections"}">${nav}</nav>`}
-    <a class="language" data-language href="${alt}" hreflang="${other}" lang="${other}" dir="${fa(other) ? "rtl" : "ltr"}">${e(t.switch)}</a>
-  </div>
-</header>`;
-  }
-
-  function footer(lang, base) {
-    const t = copy[lang], home = base + (homePath(lang) || "./");
-    return `<footer class="site-footer">
-  <div class="shell footer-inner">
-    <div><a class="brand" href="${home}">${logo(base, t.brand)}</a><p>${e(t.footer)}</p></div>
-    <div class="footer-links">
-      <a href="${channels.telegram}" target="_blank" rel="noopener">${e(t.telegram)}</a>
-      <a href="${channels.tournaments}" target="_blank" rel="noopener">${e(t.tournamentChannel)}</a>
-      <a href="${channels.github}" target="_blank" rel="noopener">${e(t.source)}</a>
-    </div>
-  </div>
-</footer>`;
-  }
-
-  function page(lang, base, title, description, body, slug = "") {
-    const current = slug ? playPath(lang, slug) : homePath(lang);
-    const faUrl = slug ? playPath("fa", slug) : "";
-    const enUrl = slug ? playPath("en", slug) : "en/";
-    return `<!doctype html>
-<html lang="${lang}" dir="${fa(lang) ? "rtl" : "ltr"}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#11101f">
-  <title>${e(title)}</title>
-  <meta name="description" content="${e(description)}">
-  <link rel="canonical" href="${canonical}${current}">
-  <link rel="alternate" hreflang="fa" href="${canonical}${faUrl}">
-  <link rel="alternate" hreflang="en" href="${canonical}${enUrl}">
-  <link rel="alternate" hreflang="x-default" href="${canonical}${faUrl}">
-  <meta property="og:title" content="${e(title)}">
-  <meta property="og:description" content="${e(description)}">
-  <meta property="og:image" content="${canonical}assets/images/logo.png">
-  <meta property="og:url" content="${canonical}${current}">
-  <link rel="icon" type="image/png" href="${base}assets/images/logo.png">
-  <link rel="stylesheet" href="${base}assets/fonts/fonts.css">
-  <link rel="stylesheet" href="${base}assets/site.css">
-  <script defer src="${base}assets/site.js"></script>
-</head>
-<body${slug ? ' class="player-page"' : ""}>
-${header(lang, base, slug)}
-${body}
-${footer(lang, base)}
-</body>
-</html>
-`;
-  }
-
-  function cta(href, label, style = "") {
-    return `<a class="action ${style}" href="${href}">${e(label)}</a>`;
-  }
-
-  function heading(id, title, extra = "") {
-    return `<div class="section-heading"><h2 id="${id}-heading">${e(title)}</h2>${extra}</div>`;
-  }
-
-  function lightboxLink(lang, base, file, alt, gallery, className = "") {
-    return `<a class="image-link ${className}" data-gallery="${gallery}" data-caption="${e(alt)}" href="${base}assets/images/${file}" aria-label="${e(copy[lang].poster + " · " + alt)}">${img(base, file, alt, 'loading="lazy" decoding="async"')}</a>`;
-  }
-
-  function gameImages(lang, game, base, attrs = "") {
-    return game.images.map((file, i) => {
-      const scenes = fa(lang) ? ["آشپزخانه", "چایخانه", "شب یلدا"] : ["Kitchen", "Teahouse", "Yalda Night"];
-      return img(base, file, game.images.length > 1 ? `${game.title} · ${scenes[i]}` : game.title, attrs);
-    }).join("");
-  }
-
-  function landing(lang) {
-    const base = lang === "en" ? "../" : "./";
-    const t = copy[lang];
-    const arena = games[0];
-    const shot = img(base, arena.images[0], fa(lang) ? "نمای گیم‌پلی Arena کنار دریاچه" : "Arena gameplay by the lake", 'width="1449" height="814" fetchpriority="high"');
-    const cards = games.map(game => {
-      const item = game[lang], play = hasDemo(game.id);
-      const artwork = gameImages(lang, game, base, 'loading="lazy" decoding="async"');
-      const artClass = game.images.length > 1 ? " media-strip" : "";
-      const github = `<a class="action action-secondary" href="${game.source}" target="_blank" rel="noopener" aria-label="${e(game.title + " · " + t.source)}">${e(t.source)}</a>`;
-      const buttons = play ? cta(`${base}${playPath(lang, game.id)}`, t.play, "action-primary") + github : github;
-      return `<article class="game-card" id="${game.id}">
-  <div class="game-art${artClass}">${artwork}</div>
-  <div class="game-body">
-    <p class="meta">${e(item.genre)}</p>
-    <h3 lang="en" dir="ltr">${e(game.title)}</h3>
-    <p class="summary">${e(item.description)}</p>
-    <div class="card-actions">${buttons}</div>
-  </div>
-</article>`;
-    }).join("\n");
-    const eventCards = events.map(event => {
-      const item = event[lang];
-      return `<article class="event-card">
-  ${lightboxLink(lang, base, event.image, item.title, "events", "event-poster")}
-  <div class="event-body">
-    <time datetime="${event.date}">${e(item.month)}</time>
-    <h3>${e(item.title)}</h3>
-    <p class="summary">${e(item.description)}</p>
-  </div>
-</article>`;
-    }).join("\n");
-    const cs = competitions.cs2[lang], dota = competitions.dota[lang];
-    const csPhotos = competitions.cs2.photos.map((photo, i) => lightboxLink(lang, base, photo.file, photo[lang], "cs2", i === 0 ? "cs2-main" : "cs2-photo"));
-    const dialog = `<dialog class="lightbox" id="lightbox" aria-label="${e(t.poster)}">
-  <div class="lightbox-bar"><p id="photo-caption"></p><button class="action action-secondary" type="button" data-lightbox-close>${e(t.close)}</button></div>
-  <img id="photo-full" alt="">
-  <div class="lightbox-nav"><button class="action action-secondary" type="button" data-photo-step="-1">${e(t.previous)}</button><button class="action action-secondary" type="button" data-photo-step="1">${e(t.next)}</button></div>
-</dialog>`;
-    const body = `<main id="content">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="shell hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">${e(t.university)}</p>
-        <h1 id="hero-title">${e(t.hero[0])}<span>${e(t.hero[1])}</span></h1>
-        <p class="intro">${e(t.intro)}</p>
-        <div class="hero-actions">${cta("#games", t.explore, "action-primary")}${cta("#events", t.browseEvents, "action-secondary")}</div>
+import {readFileSync as file,writeFileSync as write,existsSync,mkdirSync} from 'node:fs';
+import {dirname,join,resolve,extname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {channels,copy,games,events,competitions} from './content.mjs';
+import {ic} from './icons.mjs';
+const root = fileURLToPath(new URL('../',import.meta.url));
+const origin = 'https://sbu-game-lab.github.io/';
+const e = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const local = id => existsSync(join(root,'runtime',id,'index.html'));
+const playable = game => local(game.id) || ['project-eclipse','sugar-rush','arena'].includes(game.id);
+const stock = ['arena','project-eclipse','ashenheim','sugar-rush','blade-and-bow','berserk-survivors'];
+const chronologicalEvents = [...events].sort((a,b)=>a.date.localeCompare(b.date));
+const projects = [...games].sort((a,b)=>(stock.indexOf(a.id)+1||1000)-(stock.indexOf(b.id)+1||1000));
+const section = (lang,id='') => (lang==='en'?'en/':'')+(id?'play/'+id+'/':'');
+const other=lang=>lang==='fa'?'en':'fa';
+const external='target="_blank" rel="noopener noreferrer"';
+const dates = lang => new Intl.NumberFormat(lang==='fa'?'fa-IR':'en');
+const btn = (label,url,icon='github',cls='secondary',attrs='')=>`<a href="${e(url)}" ${attrs} class="btn ${cls}">${ic(icon)}<span>${e(label)}</span></a>`;
+const logo = `<span class="brand-icon">${ic('alien')}</span><span class="wordmark" dir="ltr" lang="en">SBU Game Lab</span>`;
+const scene = (lang,i) => (lang==='fa'?['آشپزخانه','چایخانه','شب یلدا']:['Kitchen','Teahouse','Yalda Night'])[i]||'';
+const runtimeURL=(game,base,inline)=>!inline&&local(game.id)?base+'runtime/'+game.id+'/':origin+'runtime/'+game.id+'/';
+function markup(lang,inline=false,active=''){
+  const fa=lang==='fa', t=copy[lang], alt=other(lang), choose=(a,b)=>fa?a:b;
+  const name=choose('خانه','Home'), menu=choose('فهرست','Menu');
+  const base=inline?'./':'../'.repeat(section(lang,active).split('/').length-1)||'./';
+  const home=active?base+section(lang)+'index.html':'';
+  const link=inline?'#'+alt:base+section(alt,active)+'index.html';
+  const image=(file,alt='',cls='',priority=false)=>`<img ${inline?'data-file':'src'}="${base}assets/images/${e(file)}" alt="${e(alt)}" class="${cls}" decoding="async" ${priority?'':'loading="lazy"'}>`;
+  const light=(file,caption,group,cls='')=>`<button class="shot ${cls}" data-album="${group}" aria-label="${e(t.poster+' · '+caption)}">${image(file,caption)}<span class="zoom">${ic('zoom')}</span></button>`;
+  const nav=[['home',name],...t.nav].map(([id,label])=>`<a href="${home}#${id}" data-nav="${id}">${e(label)}</a>`).join('');
+  const header=`<a class="skip" href="#content">${t.skip}</a><header class="mast">
+    <div class="topbar wrap">
+      <a class="identity" href="${home}#home" aria-label="${t.brand}">${logo}</a>
+      <nav id="nav" aria-label="${menu}">${nav}</nav>
+      <div class="utilities">
+        <a class="lang" data-language href="${link}" hreflang="${alt}" lang="${alt}" dir="ltr">${ic('globe')} ${t.switch}</a>
+        <a class="repo" href="${channels.github}" ${external} aria-label="${t.source}">${ic('github')}</a>
+        <button class="menubtn" aria-expanded="false" aria-label="${menu}" aria-controls="nav">${ic('menu')}${ic('cross')}</button>
       </div>
-      <figure class="hero-visual">
-        <div class="hero-frame">
-          <div class="hero-picture">${shot}</div>
-          <figcaption class="hero-caption">
-            <div><span class="meta">${e(t.featured)}</span><strong lang="en" dir="ltr">Arena</strong></div>
-            ${cta(`${base}${playPath(lang, arena.id)}`, t.play, "action-secondary")}
-          </figcaption>
-        </div>
-      </figure>
-    </div>
-  </section>
-  <section class="shell section" id="games" aria-labelledby="games-heading">
-    ${heading("games", t.games)}
-    <div class="games-grid">${cards}</div>
-  </section>
-  <section class="shell section" id="jam" aria-labelledby="jam-heading">
-    <div class="jam-feature">
-      <div class="jam-copy">
-        <p class="eyebrow">${e(t.jamDate)}</p>
-        <h2 id="jam-heading">${e(t.jam)}</h2>
-        <p>${e(t.jamSummary)}</p>
-        <ul class="jam-schedule">${t.jamSchedule.map(step => `<li>${e(step)}</li>`).join("")}</ul>
-        <div class="jam-follow"><p>${e(t.jamGame)}</p>${cta("#arena", t.jamLink, "action-secondary")}</div>
+    </div><div class="reading"></div></header>`;
+  const footer=`<footer><div class="wrap foot">
+    <div class="foot-brand"><a class="identity" href="${home}#home" aria-label="${t.brand}">${logo}</a><p>${t.footer}</p></div>
+    <div class="foot-links">
+      <a href="${channels.telegram}" ${external}>${ic('telegram')}${t.telegram}</a>
+      <a href="${channels.tournaments}" ${external}>${ic('trophy')}${t.tournamentChannel}</a>
+      <a href="${channels.github}" ${external}>${ic('github')}${t.source}</a>
+    </div><a class="square" href="${home}#home" aria-label="${name}">${ic('up')}</a>
+  </div></footer>`;
+  const topLabel=choose('بازگشت به بالای صفحه','Back to top');
+  const chapter=`<a href="#home" class="chapter" title="${topLabel}" aria-label="${topLabel}">
+    <svg class="dial" aria-hidden="true" viewBox="0 0 46 46"><circle cx="23" cy="23" r="21.5"/><circle pathLength="100" cx="23" cy="23" r="21.5"/></svg>
+    ${['pad','alien','calendar','trophy','up'].map(ic).join('')}</a>`;
+  const player=(game)=>{
+    const info=game[lang],src=runtimeURL(game,base,inline);
+    return `<div class="player-content" data-id="${game.id}">
+      <div class="play-title"><h2 dir="ltr">${e(game.title)}</h2><span>${t.runtimeTitle}</span></div>
+      <div class="play-stage" data-player>
+        <div class="preview">${game.images.map(f=>image(f,'','',true)).join('')}</div>
+        <div class="start-wrap"><button class="btn primary" data-start="${src}" data-title="${e(game.title)}">${ic('play')}${t.load}</button>
+          <div class="size">${e(info.size||'')}</div></div>
+        <span class="waiting" hidden>${t.gameStarting}</span>
       </div>
-      ${lightboxLink(lang, base, "game-jam.webp", t.jam, "jam", "jam-poster")}
-    </div>
-  </section>
-  <section class="shell section" id="events" aria-labelledby="events-heading">
-    ${heading("events", t.events)}
-    <div class="events-grid">${eventCards}</div>
-  </section>
-  <section class="shell section tournaments-section" id="tournaments" aria-labelledby="tournaments-heading">
-    ${heading("tournaments", t.tournaments, `<a class="section-link" href="${channels.tournaments}" target="_blank" rel="noopener">${e(t.tournamentChannel)}</a>`)}
-    <div class="tournaments-grid">
-      <article class="tournament-card">
-        <div class="cs2-gallery">${csPhotos[0]}<div class="cs2-thumbs">${csPhotos.slice(1).join("")}</div></div>
-        <div class="tournament-body"><div class="event-meta"><time datetime="${competitions.cs2.date}">${e(cs.month)}</time><span>${e(cs.format)}</span></div><h3>${e(cs.title)}</h3><p class="summary">${e(cs.description)}</p></div>
-      </article>
-      <article class="tournament-card">
-        ${lightboxLink(lang, base, "dota.webp", dota.title, "dota", "dota-poster")}
-        <div class="tournament-body"><div class="event-meta"><time datetime="${competitions.dota.date}">${e(dota.month)}</time><span>${e(dota.format)}</span></div><h3>${e(dota.title)}</h3><p class="summary">${e(dota.description)}</p></div>
-      </article>
-    </div>
-  </section>
-</main>
-${dialog}`;
-    return page(lang, base, `${t.brand} | ${t.university}`, t.description, body);
-  }
-
-  function player(lang, game) {
-    const base = lang === "fa" ? "../../" : "../../../";
-    const t = copy[lang], item = game[lang];
-    const path = `${base}runtime/${game.id}/`;
-    const home = base + (homePath(lang) || "./");
-    const artwork = gameImages(lang, game, base, 'decoding="async" fetchpriority="high"');
-    const size = item.size ? `<p class="player-info"><strong>${e(t.loadSize)}</strong> ${e(item.size)}</p>` : "";
-    const body = `<main id="content" class="shell player-main">
-  <a class="section-link back-link" href="${home}#games">${e(t.back)}</a>
-  <div class="player-title"><div><p class="eyebrow">${e(t.runtimeTitle)}</p><h1 lang="en" dir="ltr">${e(game.title)}</h1></div><p>${e(item.description)}</p></div>
-  <div class="player-stage" id="player-stage" data-player aria-label="${e(game.title)}">
-    <div class="player-launch" data-launch>
-      <div class="player-poster${game.images.length > 1 ? " media-strip" : ""}" aria-hidden="true">${artwork}</div>
-      <div class="launch-copy"><button type="button" class="action action-primary" data-start data-url="${path}" data-title="${e(game.title)}">${e(t.load)}</button>${size}
-        <noscript><a class="action action-secondary" href="${path}">${e(t.newTab)}</a></noscript>
+      <div class="player-actions"><a class="plain" ${external} href="${src}">${t.newTab}</a><button class="plain" data-full hidden>${ic('zoom')}${t.full}</button>
+        <a class="plain" ${external} href="${game.source}">${ic('github')}${t.source}</a></div>
+      <div class="how"><strong>${t.keyboard}</strong><p>${e(info.controls||info.description)}</p></div>
+    </div>`;
+  };
+  if(active) return header+`<main id="content" class="player-page"><a class="plain" href="${home}#${active}">${t.back}</a>${player(games.find(g=>g.id===active))}</main>`+footer;
+  const art=(game,zoom=false)=>`<div class="game-image ${game.images.length>1?'triple':''}">${game.images.map((f,i)=>{
+    const caption = game.title+(game.images.length>1?' · '+scene(lang,i):'');
+    return zoom?light(f,caption,'project-'+game.id):image(f,'','',true)
+  }).join('')}</div>`;
+  const figures=['pad','pocket','heart','cross'].map((id,i)=>{
+    const label=choose(['چرخاندن دستهٔ بازی','چرخاندن کنسول دستی','قلب','علامت مثبت'],['Rotate controller','Rotate handheld','Heart','Plus'])[i];
+    const contents=`<span class="tilt"><img alt="" ${inline?'data-file':'src'}="${base}assets/objects/${id}0.webp" draggable="false" fetchpriority="high"></span>`;
+    return i>1?`<span class="ornament ${id}" aria-hidden="true">${contents}</span>`:`<button class="ornament ${id}" aria-label="${label}" data-turn="${id}">${contents}</button>`
+  }).join('');
+  const ribbon=projects.map(game=>`<a class="tile" href="#${game.id}" aria-label="${e(game.title)}">${art(game)}<span dir="ltr">${e(game.title)}</span></a>`).join('');
+  const hero=`<section class="intro" id="home" aria-labelledby="hero">
+    <div class="hero-layout">${figures}
+      <div class="hero-type">
+        <div class="overline">${ic('spark')}<span>${t.university}</span>${ic('spark')}</div>
+        <h1 id="hero">${fa?'<em>گیم‌لب</em> شهید بهشتی':'SBU <em>Game Lab</em>'}</h1>
+        <p>${t.intro}</p>
+        <div class="actions">${btn(t.explore,'#games','pad','primary')}${btn(t.browseEvents,'#events','calendar')}</div>
       </div>
     </div>
-    <div data-game-stage></div>
-  </div>
-  <div class="player-tools"><p data-game-status role="status" data-loading="${e(t.gameStarting)}" data-loaded="${e(t.gameLoaded)}"></p>
-    <div class="card-actions">
-      <button type="button" class="action action-secondary" data-fullscreen hidden>${e(t.full)}</button>
-      <a class="action action-secondary" href="${path}" target="_blank" rel="noopener">${e(t.newTab)}</a>
-      <a class="action action-secondary" href="${game.source}" target="_blank" rel="noopener">${e(t.source)}</a>
+    <div class="film" role="region" aria-label="${t.games}"><div class="reel" dir="ltr">${ribbon}</div></div>
+    <a class="scroll-more" href="#games" aria-label="${t.games}">${ic('down')}</a>
+  </section>`;
+  const cards=projects.map((game,i)=>{
+    const play=playable(game), d=game[lang], url=inline?origin+section(lang,game.id):base+section(lang,game.id)+'index.html';
+    return `<article id="${game.id}" class="project" data-type="${play?'web':'repo'}">
+      <div class="picture">${art(game,true)}</div>
+      <div class="project-body">
+        <div class="category">${d.genre}</div>
+        <h3 lang="en" dir="ltr">${e(game.title)}</h3>
+        <p>${e(d.description)}</p>
+        <div class="actions">${play?btn(t.play,url,'play','primary','data-open="'+game.id+'"'):''}
+        ${btn(t.source,game.source,'github','secondary',external+' aria-label="'+e(t.source+' · '+game.title)+'"')}</div>
+      </div>
+    </article>`;
+  }).join('\n');
+  const sections=(en,faLabel)=>`<div class="eyebrow">${ic('spark')}<span>${choose(en,faLabel)}</span></div>`;
+  const filters=[['all',choose('همهٔ بازی‌ها','All games')],['web',t.play],['repo',choose('فقط گیت‌هاب','GitHub only')]];
+  const library=`<section id="games" class="library wrap" aria-labelledby="game-title">
+    <div class="section-top">
+      <div>${sections('GAME LIBRARY','PROJECTS')}<h2 id="game-title">${t.games}</h2></div>
+      <div class="filters" role="group" aria-label="${t.games}">${filters.map(([id,label],i)=>`<button data-filter="${id}" aria-pressed="${!i}">${label}</button>`).join('')}</div>
     </div>
-  </div>
-  <section class="player-controls" aria-labelledby="controls"><h2 id="controls">${e(t.keyboard)}</h2><p>${e(item.controls)}</p></section>
-</main>`;
-    return page(lang, base, `${game.title} | ${t.brand}`, item.description, body, game.id);
-  }
-
-  function writePage(relative, html) {
-    const dir = join(root, relative);
-    mkdirSync(dir, { recursive: true });
-    writeFileSync(join(dir, "index.html"), html);
-  }
-
-  for (const lang of ["fa", "en"]) {
-    writePage(homePath(lang), landing(lang));
-    for (const game of games.filter(game => hasDemo(game.id))) writePage(playPath(lang, game.id), player(lang, game));
+    <div class="project-list">${cards}</div>
+  </section>`;
+  const jam=`<section id="jam" aria-labelledby="jam-title">
+    <div class="jam wrap">
+      <div class="jam-text">${sections('GAME JAM','WORKSHOP & JAM')}
+        <h2 id="jam-title">${t.jam}</h2>
+        <div class="date">${ic('calendar')}${t.jamDate}</div>
+        <p>${t.jamSummary}</p>
+        <ol>${t.jamSchedule.map(line=>'<li>'+line+'</li>').join('')}</ol>
+      </div>
+      ${light('game-jam.webp',t.jam,'jam','jam-poster')}
+    </div>
+  </section>`;
+  const duo=(group)=>`<div class="duo">${[-1,1].map((step,i)=>`<button aria-label="${i?t.next:t.previous}" class="square" data-${group}="${step}">${ic((i===0)!==fa?'prev':'next')}</button>`).join('')}</div>`;
+  const archive=`<section id="events" aria-labelledby="archive-head"><div class="event-frame">
+    <div class="section-top wrap"><div>${sections('EVENT ARCHIVE','TALKS & WORKSHOPS')}<h2 id="archive-head">${t.events}</h2></div>${duo('advance')}</div>
+    <div class="rail" tabindex="0" role="region" aria-label="${t.events}">
+      ${chronologicalEvents.map(event=>{
+        const d=event[lang];
+        return `<article class="event">${light(event.image,d.title,'events','poster')}<div><time datetime="${event.date}">${d.month}</time><h3>${e(d.title)}</h3><p>${e(d.description)}</p></div></article>`
+      }).join('')}
+    </div>
+    <div class="meter wrap"><div></div></div>
+  </div></section>`;
+  const contests=`<section id="tournaments" class="wrap tournaments" aria-labelledby="tour-head">
+    <div class="section-top"><div>${sections('TOURNAMENTS','COMPETITIVE GAMING')}<h2 id="tour-head">${t.tournaments}</h2></div>
+      ${btn(t.tournamentChannel,channels.tournaments,'telegram','secondary',external)}</div>
+    <div class="switches" role="group" aria-label="${t.tournaments}">
+      ${['Counter-Strike 2','Dota 2'].map((k,i)=>`<button data-choice="${i}" aria-pressed="${!i}" dir="ltr">${k}</button>`).join('')}</div>
+    ${[competitions.cs2,competitions.dota].map((c,i)=>{
+      const d=c[lang];
+      return `<article class="match" data-match="${i}" ${i?'hidden':''}>
+        <div class="match-body"><div class="date">${ic('trophy')}<time datetime="${c.date}">${d.month}</time><span>·</span>${d.format}</div>
+          <h3>${e(d.title)}</h3><p>${e(d.description)}</p></div>
+        <div class="match-media">${i?light('dota.webp',d.title,'dota','dota'):c.photos.map(p=>light(p.file,p[lang],'cs')).join('')}</div>
+      </article>`;
+    }).join('')}</section>`;
+  const modals=`<dialog class="viewbox" aria-label="${t.poster}"><div class="dialog-bar"><div id="caption"></div><button data-close class="square" aria-label="${t.close}">${ic('cross')}</button></div><img id="expanded" alt=""><div class="dialog-bar"><span id="counter"></span>${duo('step')}</div></dialog>
+    <dialog class="playbox" aria-label="${t.runtimeTitle}"><button data-close class="square" aria-label="${choose('بستن','Close')}">${ic('cross')}</button><div class="insert"></div></dialog>
+    ${projects.filter(playable).map(g=>`<template id="player-${g.id}">${player(g)}</template>`).join('')}`;
+  return header+'<main id="content">'+hero+library+jam+archive+contests+'</main>'+footer+chapter+modals;
+}
+function wrap(lang,mode='',active=''){
+ const single=mode==='single',fa=lang==='fa',t=copy[lang],base=single?'./':'../'.repeat(section(lang,active).split('/').length-1)||'./';
+ const load=path=>file(join(root,path),'utf8');
+ function data(path){const type={'.webp':'image/webp','.png':'image/png','.woff2':'font/woff2'}[extname(path)];return 'data:'+type+';base64,'+file(join(root,path)).toString('base64')}
+ const licenses=single?'/*\n'+['spacegrotesk','vazirmatn'].map(n=>load('assets/fonts/OFL-'+n+'.txt')).join('\n')+'\n*/':'';
+ const assets={};
+ let body=markup(lang,single,active);
+ if(single){
+   body+='<template id="alt">'+markup(other(lang),true)+'</template>';
+   for(const [,key] of body.matchAll(/data-file="([^"]+)"/g))assets[key]??=data(key);
+   for(const obj of ['pad','pocket'])for (const n of [-2,-1,1,2]){const k='./assets/objects/'+obj+n+'.webp';assets[k]=data(k)}
+ }
+ const title=active?projects.find(x=>x.id===active).title+' | '+t.brand:t.brand+' | '+t.university;
+ return `<!doctype html>
+<html lang="${lang}" dir="${fa?'rtl':'ltr'}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${e(title)}</title>
+<meta name="description" content="${e(t.description)}"><meta name="theme-color" content="#101016">
+<link rel="icon" type="image/png" href="${single?data('assets/images/logo.png'):base+'assets/images/logo.png'}">
+${single?'':`<link rel="canonical" href="${origin+section(lang,active)}">
+<link rel="alternate" href="${origin+section(other(lang),active)}" hreflang="${other(lang)}">
+<meta property="og:image" content="${origin}assets/images/logo.png">`}
+${single?`<style>${licenses}
+${load('assets/fonts/fonts.css').replace(/url\(\.\/([^)]+)\)/g,(_,name)=>'url('+data('assets/fonts/'+name)+')')}\n${load('assets/site.css')}</style>`:`<link href="${base}assets/fonts/fonts.css" rel="stylesheet"><link href="${base}assets/site.css" rel="stylesheet">`}
+</head><body data-lang="${lang}"><div id="site">${body}</div>
+${single?'<script>window.localArt='+JSON.stringify(assets)+';<\/script><script>'+load('assets/site.js')+'<\/script>':`<script src="${base}assets/site.js"><\/script>`}
+</body></html>`;
+}
+for(const lang of ['fa','en']){
+  for(const id of ['',...games.filter(playable).map(g=>g.id)]){
+    const dest=join(root,section(lang,id),'index.html');
+    mkdirSync(dirname(dest),{recursive:true});write(dest,wrap(lang,'',id));
   }
 }
-
-renderSite();
+if(process.argv[2]) write(resolve(process.argv[2]),wrap('fa','single'));

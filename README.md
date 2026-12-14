@@ -1,5 +1,45 @@
 # SBU Game Lab
 
-The bilingual student game showcase and event archive for Shahid Beheshti University. [Visit the site](https://sbu-game-lab.github.io/).
+## پیش‌نمایش و استفاده
 
-Update events, dates, and games in `scripts/content.mjs`, then run `node scripts/render.mjs` to regenerate the static pages. The Persian and English landing pages are at `/` and `/en/`. Place complete Unity Web exports in `runtime/<game-id>/` to enable their play pages. The site is served directly from the `main` branch on GitHub Pages.
+بعد از استخراج بسته، فایل `index.html` را در مرورگر باز کنید. صفحهٔ انگلیسی در `en/index.html` قرار دارد. نوار تصاویر را می‌توانید با کشیدن مرور کنید. کلیک روی هر تصویر در نوار، معرفی همان بازی را باز می‌کند. دستهٔ بازی و کنسول دستی با لمس، کلیک یا کشیدن می‌چرخند. مرور رویدادها با اسکرول، کشیدن و کلیدهای جهت‌نما امکان‌پذیر است.
+
+در صورت فعال بودن گزینهٔ کاهش حرکت در سیستم‌عامل، حرکت خودکار خاموش می‌شود. از دکمه‌های کنار آرشیو برای جابه‌جایی بین رویدادها استفاده کنید.
+
+## محتوای سایت
+
+مرجع متن، پیوندها و تصاویر، نسخهٔ عمومی [وب‌سایت گیم‌لب](https://github.com/SBU-Game-Lab/sbu-game-lab.github.io) است. نسخهٔ محلی پیوست‌شده برای تطبیق در دسترس نبود. هر شش بازی در بخش بازی‌های دانشجویی قرار دارند. معرفی ویژهٔ Arena و ارجاع مجدد به آن از بخش گیم‌جم حذف شده‌اند.
+
+سه بازی Project Eclipse، Sugar Rush و Arena با فشردن دکمهٔ شروع از دامنهٔ گیم‌لب بارگیری می‌شوند. برای اجرای آن‌ها اینترنت لازم است. اگر مرورگر بارگذاری داخل صفحه را محدود کرد، از «باز کردن در تب جدا» استفاده کنید. سه بازی دیگر از طریق گیت‌هاب در دسترس‌اند.
+
+## ویرایش
+
+- متن‌ها، لینک‌ها و رکوردهای بازی‌ها و رویدادها در `scripts/content.mjs` قرار دارند.
+- برای تغییر ترتیب بازی‌ها، متغیر `stock` را در `scripts/render.mjs` ویرایش کنید.
+- ظاهر صفحات در `assets/site.css` و تعاملات در `assets/site.js` تعریف شده‌اند. آیکون‌ها در `scripts/icons.mjs` هستند.
+- مجوز قلم‌ها در `assets/fonts/` و تصاویر سایت در `assets/images/` قرار دارند.
+- برای بازسازی صفحات با Node.js نسخهٔ ۲۰ یا بالاتر، از ریشهٔ بسته دستور زیر را اجرا کنید. نصب کتابخانهٔ دیگری لازم نیست.
+
+```sh
+node scripts/render.mjs
+```
+
+برای تولید هم‌زمان صفحات و یک فایل HTML مستقل با هر دو زبان، تصاویر و قلم‌های داخلی، از دستور زیر استفاده کنید.
+
+```sh
+node scripts/render.mjs SBU-Game-Lab-Preview.html
+```
+
+## ادغام با مخزن
+
+فایل‌های اجرایی حجیم بازی‌ها در این ZIP تکرار نشده‌اند. هنگام ادغام، پوشهٔ موجود `runtime/` را حفظ کنید. اگر `runtime/<game-id>/index.html` در زمان بازسازی وجود داشته باشد، صفحات معمولی از نسخهٔ همان میزبان استفاده می‌کنند. برای آزمون آن نسخه‌ها، سایت را روی HTTP یا HTTPS اجرا کنید. خروجی تک‌فایلی از نشانی عمومی بازی‌ها استفاده می‌کند. این بسته به‌صورت خودکار چیزی منتشر نمی‌کند.
+
+## ساخت دوبارهٔ آبجکت‌های سه‌بعدی
+
+تصاویر شفاف و آمادهٔ استفاده در `assets/objects/` هستند. اسکریپت اختیاری زیر آن‌ها را با Blender 4.3 در یک پردازش جداگانه و در مسیر `scripts/rendered/` به صورت PNG بازسازی می‌کند.
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P scripts/objects.py
+```
+
+برای جایگزینی رندرها، آن‌ها را با همان نام و پسوند WebP در `assets/objects/` ذخیره کنید و خروجی سایت را دوباره بسازید.
