@@ -171,7 +171,7 @@ export const games = [
   {
     id: "blade-and-bow",
     title: "Blade & Bow",
-    images: ["blade-and-bow.webp"],
+    images: ["blade-and-bow.png"],
     source: "https://github.com/ArtinAzodifar/ApFinal",
     fa: {
       genre: "پلتفرمر معمایی · همکاری دونفره",
@@ -277,4 +277,5 @@ export const competitions = {
     },
   },
 };
+
 
