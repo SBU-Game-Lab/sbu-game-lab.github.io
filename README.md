@@ -18,9 +18,9 @@ Explore games from the lab’s student community, from co-op adventures to exper
 <p><a href="https://github.com/AliOmrani17/AP-GameProject">View on GitHub ↗</a></p>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://github.com/Amirg03/Sugar-Rush"><img src="https://raw.githubusercontent.com/Amirg03/Sugar-Rush/main/docs/images/gameplay-teahouse.png" alt="Sugar Rush gameplay in a Persian teahouse" width="76"></a>
-<a href="https://github.com/Amirg03/Sugar-Rush"><img src="https://raw.githubusercontent.com/Amirg03/Sugar-Rush/main/docs/images/gameplay-persepolis.webp" alt="Sugar Rush gameplay at Persepolis" width="76"></a>
-<a href="https://github.com/Amirg03/Sugar-Rush"><img src="https://raw.githubusercontent.com/Amirg03/Sugar-Rush/main/docs/images/gameplay-yalda.webp" alt="Sugar Rush gameplay in a snowy Yalda Night setting" width="71"></a>
+<a href="https://github.com/Amirg03/Sugar-Rush"><img src="https://raw.githubusercontent.com/Amirg03/Sugar-Rush/main/docs/images/gameplay-teahouse.png" alt="Sugar Rush gameplay in a Persian teahouse" width="76" height="150"></a>
+<a href="https://github.com/Amirg03/Sugar-Rush"><img src="https://raw.githubusercontent.com/Amirg03/Sugar-Rush/main/docs/images/gameplay-persepolis.webp" alt="Sugar Rush gameplay at Persepolis" width="70" height="150"></a>
+<a href="https://github.com/Amirg03/Sugar-Rush"><img src="https://raw.githubusercontent.com/Amirg03/Sugar-Rush/main/docs/images/gameplay-yalda.webp" alt="Sugar Rush gameplay in a snowy Yalda Night setting" width="70" height="150"></a>
 <h3>Sugar Rush</h3>
 <p><strong>Arcade shooter</strong></p>
 <p>Dodge bouncing soda cans and sugar cubes in a portrait arcade shooter with winged drinks and a range of backgrounds inspired by Iranian culture. Explore environments inspired by different Iranian cities, historic landmarks, traditional teahouses, and snowy Yalda Night.</p>
