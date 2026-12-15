@@ -17,7 +17,7 @@ const external='target="_blank" rel="noopener noreferrer"';
 const dates = lang => new Intl.NumberFormat(lang==='fa'?'fa-IR':'en');
 const btn = (label,url,icon='github',cls='secondary',attrs='')=>`<a href="${e(url)}" ${attrs} class="btn ${cls}">${ic(icon)}<span>${e(label)}</span></a>`;
 const logo = `<span class="brand-icon">${ic('alien')}</span><span class="wordmark" dir="ltr" lang="en">SBU Game Lab</span>`;
-const scene = (lang,i) => (lang==='fa'?['آشپزخانه','چایخانه','شب یلدا']:['Kitchen','Teahouse','Yalda Night'])[i]||'';
+const scene = (lang,i) => (lang==='fa'?['چایخانه','تخت جمشید','شب یلدا']:['Teahouse','Persepolis','Yalda Night'])[i]||'';
 const runtimeURL=(game,base,inline)=>!inline&&local(game.id)?base+'runtime/'+game.id+'/':origin+'runtime/'+game.id+'/';
 function markup(lang,inline=false,active=''){
   const fa=lang==='fa', t=copy[lang], alt=other(lang), choose=(a,b)=>fa?a:b;

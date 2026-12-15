@@ -125,7 +125,7 @@ export const games = [
   {
     id: "sugar-rush",
     title: "Sugar Rush",
-    images: ["sugar-kitchen.webp", "sugar-teahouse.webp", "sugar-yalda.webp"],
+    images: ["sugar-teahouse.webp", "sugar-persepolis.webp", "sugar-yalda.webp"],
     source: "https://github.com/Amirg03/Sugar-Rush",
     fa: {
       genre: "تیراندازی آرکید · عمودی",
