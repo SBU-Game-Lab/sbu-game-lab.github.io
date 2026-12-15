@@ -173,7 +173,7 @@ ${single?'':`<link rel="canonical" href="${origin+section(lang,active)}">
 <link rel="alternate" href="${origin+section(other(lang),active)}" hreflang="${other(lang)}">
 <meta property="og:image" content="${origin}assets/images/logo.png">`}
 ${single?`<style>${licenses}
-${load('assets/fonts/fonts.css').replace(/url\(\.\/([^)]+)\)/g,(_,name)=>'url('+data('assets/fonts/'+name)+')')}\n${load('assets/site.css')}</style>`:`<link href="${base}assets/fonts/fonts.css" rel="stylesheet"><link href="${base}assets/site.css" rel="stylesheet">`}
+${load('assets/fonts/fonts.css').replace(/url\(\.\/([^)]+)\)/g,(_,name)=>'url('+data('assets/fonts/'+name)+')')}\n${load('assets/site.css')}</style>`:`<link href="${base}assets/fonts/fonts.css" rel="stylesheet"><link href="${base}assets/site.css?v=sugar-gallery-2" rel="stylesheet">`}
 </head><body data-lang="${lang}"><div id="site">${body}</div>
 ${single?'<script>window.localArt='+JSON.stringify(assets)+';<\/script><script>'+load('assets/site.js')+'<\/script>':`<script src="${base}assets/site.js"><\/script>`}
 </body></html>`;

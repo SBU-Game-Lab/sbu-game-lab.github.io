@@ -325,3 +325,11 @@ html[dir=rtl] .project-body {direction:rtl}
 main:has(.intro){overflow-x:clip}
 .picture,.shot,.jam-text,.match-body,.match-media{min-width:0}
 :root:has(.intro):has(dialog[open]){overflow:hidden}
+
+/* Sugar Rush: keep the player drinks in view in all screenshot previews. */
+#sugar-rush .game-image.triple{aspect-ratio:7/5}
+#sugar-rush .game-image.triple>.shot>img,
+.tile[href="#sugar-rush"] .game-image.triple>img,
+[data-id="sugar-rush"] .preview img{object-position:center bottom}
+#sugar-rush .shot img{transform-origin:center bottom}
+#sugar-rush .shot .zoom{top:12px;bottom:auto;right:12px}
