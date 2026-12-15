@@ -143,7 +143,7 @@ export const games = [
   {
     id: "ashenheim",
     title: "Ashenheim",
-    images: ["ashenheim.webp"],
+    images: ["ashenheim.png"],
     source: "https://github.com/AliOmrani17/AP-GameProject",
     fa: {
       genre: "اکشن ماجراجویی · همکاری محلی",
