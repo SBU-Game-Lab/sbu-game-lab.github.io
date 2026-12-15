@@ -129,13 +129,13 @@ export const games = [
     source: "https://github.com/Amirg03/Sugar-Rush",
     fa: {
       genre: "تیراندازی آرکید · عمودی",
-      description: "از حبه‌های قند و قوطی‌های جهنده جاخالی بدهید و در محیط‌هایی الهام‌گرفته از آشپزخانهٔ ایرانی، چایخانه و شب یلدا بازی کنید.",
+      description: "از حبه‌های قند و قوطی‌های جهنده جاخالی بدهید و در محیط‌هایی الهام‌گرفته از شهرهای مختلف ایران، آثار تاریخی، چایخانه‌های سنتی و شب یلدا بازی کنید.",
       controls: "در گوشی، انگشت را نگه دارید و افقی بکشید تا هم حرکت کنید و هم شلیک کنید. روی لپ‌تاپ با موس حرکت کنید و برای شلیک کلیک چپ را نگه دارید.",
       size: "۶۲ مگابایت",
     },
     en: {
       genre: "Arcade shooter · Portrait",
-      description: "Dodge bouncing cans and sugar cubes across scenes inspired by an Iranian kitchen, a teahouse, and Yalda Night.",
+      description: "Dodge bouncing cans and sugar cubes across scenes inspired by Iranian cities, historic landmarks, traditional teahouses, and Yalda Night.",
       controls: "On a phone, press and drag horizontally to move and fire. On a laptop, move the mouse horizontally and hold the left mouse button to fire.",
       size: "62 MB",
     },
