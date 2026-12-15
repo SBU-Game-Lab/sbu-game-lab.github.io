@@ -1,45 +1,62 @@
 # SBU Game Lab
 
-## پیش‌نمایش و استفاده
+**Shahid Beheshti University · Game Development Lab**
 
-بعد از استخراج بسته، فایل `index.html` را در مرورگر باز کنید. صفحهٔ انگلیسی در `en/index.html` قرار دارد. نوار تصاویر را می‌توانید با کشیدن مرور کنید. کلیک روی هر تصویر در نوار، معرفی همان بازی را باز می‌کند. دستهٔ بازی و کنسول دستی با لمس، کلیک یا کشیدن می‌چرخند. مرور رویدادها با اسکرول، کشیدن و کلیدهای جهت‌نما امکان‌پذیر است.
+Explore games from the lab’s student community, from co-op adventures to experiments in Game AI.
 
-در صورت فعال بودن گزینهٔ کاهش حرکت در سیستم‌عامل، حرکت خودکار خاموش می‌شود. از دکمه‌های کنار آرشیو برای جابه‌جایی بین رویدادها استفاده کنید.
+[وب‌سایت گیم‌لب](https://sbu-game-lab.github.io/) · [English website](https://sbu-game-lab.github.io/en/)
 
-## محتوای سایت
+## Selected student games
 
-مرجع متن، پیوندها و تصاویر، نسخهٔ عمومی [وب‌سایت گیم‌لب](https://github.com/SBU-Game-Lab/sbu-game-lab.github.io) است. نسخهٔ محلی پیوست‌شده برای تطبیق در دسترس نبود. هر شش بازی در بخش بازی‌های دانشجویی قرار دارند. معرفی ویژهٔ Arena و ارجاع مجدد به آن از بخش گیم‌جم حذف شده‌اند.
-
-سه بازی Project Eclipse، Sugar Rush و Arena با فشردن دکمهٔ شروع از دامنهٔ گیم‌لب بارگیری می‌شوند. برای اجرای آن‌ها اینترنت لازم است. اگر مرورگر بارگذاری داخل صفحه را محدود کرد، از «باز کردن در تب جدا» استفاده کنید. سه بازی دیگر از طریق گیت‌هاب در دسترس‌اند.
-
-## ویرایش
-
-- متن‌ها، لینک‌ها و رکوردهای بازی‌ها و رویدادها در `scripts/content.mjs` قرار دارند.
-- برای تغییر ترتیب بازی‌ها، متغیر `stock` را در `scripts/render.mjs` ویرایش کنید.
-- ظاهر صفحات در `assets/site.css` و تعاملات در `assets/site.js` تعریف شده‌اند. آیکون‌ها در `scripts/icons.mjs` هستند.
-- مجوز قلم‌ها در `assets/fonts/` و تصاویر سایت در `assets/images/` قرار دارند.
-- برای بازسازی صفحات با Node.js نسخهٔ ۲۰ یا بالاتر، از ریشهٔ بسته دستور زیر را اجرا کنید. نصب کتابخانهٔ دیگری لازم نیست.
-
-```sh
-node scripts/render.mjs
-```
-
-برای تولید هم‌زمان صفحات و یک فایل HTML مستقل با هر دو زبان، تصاویر و قلم‌های داخلی، از دستور زیر استفاده کنید.
-
-```sh
-node scripts/render.mjs SBU-Game-Lab-Preview.html
-```
-
-## ادغام با مخزن
-
-فایل‌های اجرایی حجیم بازی‌ها در این ZIP تکرار نشده‌اند. هنگام ادغام، پوشهٔ موجود `runtime/` را حفظ کنید. اگر `runtime/<game-id>/index.html` در زمان بازسازی وجود داشته باشد، صفحات معمولی از نسخهٔ همان میزبان استفاده می‌کنند. برای آزمون آن نسخه‌ها، سایت را روی HTTP یا HTTPS اجرا کنید. خروجی تک‌فایلی از نشانی عمومی بازی‌ها استفاده می‌کند. این بسته به‌صورت خودکار چیزی منتشر نمی‌کند.
-
-## ساخت دوبارهٔ آبجکت‌های سه‌بعدی
-
-تصاویر شفاف و آمادهٔ استفاده در `assets/objects/` هستند. اسکریپت اختیاری زیر آن‌ها را با Blender 4.3 در یک پردازش جداگانه و در مسیر `scripts/rendered/` به صورت PNG بازسازی می‌کند.
-
-```sh
-blender -b --factory-startup --python-exit-code 1 -P scripts/objects.py
-```
-
-برای جایگزینی رندرها، آن‌ها را با همان نام و پسوند WebP در `assets/objects/` ذخیره کنید و خروجی سایت را دوباره بسازید.
+<table>
+<tr>
+<td width="50%" valign="top" align="center">
+<a href="https://github.com/AliOmrani17/AP-GameProject"><img src="https://github.com/user-attachments/assets/d91f8891-5fa4-4c0c-9d4b-fad157a2ec65" alt="Ashenheim Knight and Archer fighting enemies inside the castle" width="390"></a>
+<h3>Ashenheim</h3>
+<p><strong>Local co-op · Action-adventure</strong></p>
+<p>A Knight and an Archer solve environmental puzzles in Level 1, explore castle ruins, and face a boss. The shared camera splits when the two players move apart.</p>
+<p><a href="https://github.com/AliOmrani17/AP-GameProject">View on GitHub ↗</a></p>
+</td>
+<td width="50%" valign="top" align="center">
+<a href="https://github.com/Amirg03/Sugar-Rush"><img src="https://raw.githubusercontent.com/Amirg03/Sugar-Rush/main/docs/images/gameplay-kitchen.png" alt="Sugar Rush gameplay in an Iranian kitchen" width="76"></a>
+<a href="https://github.com/Amirg03/Sugar-Rush"><img src="https://raw.githubusercontent.com/Amirg03/Sugar-Rush/main/docs/images/gameplay-teahouse.png" alt="Sugar Rush gameplay in a Persian teahouse" width="76"></a>
+<a href="https://github.com/Amirg03/Sugar-Rush"><img src="https://raw.githubusercontent.com/Amirg03/Sugar-Rush/main/docs/images/gameplay-yalda.webp" alt="Sugar Rush gameplay in a snowy Yalda Night setting" width="71"></a>
+<h3>Sugar Rush</h3>
+<p><strong>Arcade shooter</strong></p>
+<p>Dodge bouncing soda cans and sugar cubes in a portrait arcade shooter with winged drinks and a range of backgrounds inspired by Iranian culture. The screenshots show an Iranian kitchen, a Persian teahouse, and a snowy Yalda Night.</p>
+<p><a href="https://github.com/Amirg03/Sugar-Rush">View on GitHub ↗</a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top" align="center">
+<a href="https://github.com/sadrayef/Berserk-Survivors"><img src="https://raw.githubusercontent.com/sadrayef/Berserk-Survivors/main/screenshots/gameplay-2.png" alt="Berserk Survivors horde combat" width="390"></a>
+<h3>Berserk Survivors</h3>
+<p><strong>Horde survival · Online co-op</strong></p>
+<p>Survive enemy waves solo or with friends in a Berserk-inspired course project. Upgrade weapons during each run, spend earned coins on permanent boosts, and compete on the leaderboard.</p>
+<p><a href="https://github.com/sadrayef/Berserk-Survivors">View on GitHub ↗</a></p>
+</td>
+<td width="50%" valign="top" align="center">
+<a href="https://github.com/MohammadFarhadi/Project-Eclipse"><img src="https://github.com/user-attachments/assets/2ae66c14-686e-4126-8ffe-141b2d137b49" alt="Project Eclipse gameplay on planet Laminia" width="390"></a>
+<h3>Project Eclipse · Planet Laminia</h3>
+<p><strong>Co-op platformer · Science fiction</strong></p>
+<p>A melee fighter and a ranged shooter descend into ruined labs to recover an artifact. This Unity side-scroller combines environmental puzzles, combat, and procedural level chunks.</p>
+<p><a href="https://github.com/MohammadFarhadi/Project-Eclipse">View on GitHub ↗</a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top" align="center">
+<a href="https://github.com/Amirg03/SBU-AI-GameJam-Procedural-Arena"><img src="https://raw.githubusercontent.com/Amirg03/SBU-AI-GameJam-Procedural-Arena/main/docs/screenshots/arena-flamethrower.png" alt="Procedural Arena zombie combat with the Cinderwake flamethrower" width="390"></a>
+<h3>Procedural Arena · SBU AI Game Jam</h3>
+<p><strong>Survival shooter · Game AI · PCG</strong></p>
+<p>Survive escalating zombie waves in a procedurally generated low-poly arena. The Unity project features habitat-aware terrain, object pooling, four zombie variants, character progression, and a collectible flamethrower.</p>
+<p><a href="https://github.com/Amirg03/SBU-AI-GameJam-Procedural-Arena">View on GitHub ↗</a></p>
+</td>
+<td width="50%" valign="top" align="center">
+<a href="https://github.com/ArtinAzodifar/ApFinal"><img src="https://sbu-game-lab.github.io/assets/images/blade-and-bow.png" alt="AP Final Project co-op platformer gameplay preview" width="390"></a>
+<h3>Blade &amp; Bow</h3>
+<p><strong>Local and networked co-op · Puzzle platformer</strong></p>
+<p>A swordsman and an archer work together to overcome puzzles, enemies, and a final boss. Developed by Artin Azodifar and Mehdi Afshari in Unity, with split-screen gameplay and LAN multiplayer.</p>
+<p><a href="https://github.com/ArtinAzodifar/ApFinal">View on GitHub ↗</a></p>
+</td>
+</tr>
+</table>
