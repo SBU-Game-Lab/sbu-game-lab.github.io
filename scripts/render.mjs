@@ -78,13 +78,13 @@ function markup(lang,inline=false,active=''){
   }).join('');
 
   const yalda=(inline?origin:base)+'yalda/'+(fa?'':'?en');
-  const cover=`<div class="game-image yalda-art"><img alt="" ${inline?'data-file':'src'}="${base}yalda/night.jpg"><img alt="" ${inline?'data-file':'src'}="${base}yalda/anar.png"></div>`;
+  const cover=`<div class="game-image yalda-art"><img alt="" ${inline?'data-file':'src'}="${base}yalda/night.jpg"><img alt="" ${inline?'data-file':'src'}="${base}yalda/anar.png${inline?'':'?v=2'}"></div>`;
   const special=`<article id="yalda" class="project" data-type="web">
     <a class="picture" href="${yalda}" aria-label="Sugar Rush · Yalda">${cover}</a>
     <div class="project-body">
       <div class="category">${choose('ویژهٔ شب یلدا · رایگان','Yalda Night special · Free')}</div>
       <h3 lang="en" dir="ltr">Sugar Rush · Yalda</h3>
-      <p>${choose('با آب‌انار بال‌دار از قوطی‌ها جاخالی بده و سکه جمع کن. هر پنج سکه، یک انارباران! تا پایان سه دقیقه چند سکه می‌گیری؟','Dodge bouncing cans with a winged bottle of pomegranate juice. Every five coins unleash a burst of seeds. How many can you catch in three minutes?')}</p>
+      <p>${choose('با آب‌انار بال‌دار از قوطی‌ها جاخالی بده و سکه جمع کن. هر پنج سکه، یک انارباران سه‌تایی! تا پایان سه دقیقه چند سکه می‌گیری؟','Dodge bouncing cans with a winged Persian glass of pomegranate juice. Every five coins unleash a three-seed burst. How many can you catch in three minutes?')}</p>
       <div class="actions">${btn(choose('شروع چالش','Play challenge'),yalda,'play','primary')}</div>
       <div class="yalda-board"><h4>${ic('trophy')}${choose('پنج نفر برتر یلدا','Yalda top five')}</h4>
         ${inline?btn(choose('نمایش جدول','Leaderboard'),yalda+'#scores','trophy'):'<div data-leaders aria-live="polite"></div>'}</div>

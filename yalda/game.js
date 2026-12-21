@@ -1,4 +1,4 @@
-import {round,W,H,Y,CHARGE,LIMIT} from './engine.js';
+import {round,W,H,Y,CHARGE,LIMIT} from './engine.js?v=2';
 const $=s=>document.querySelector(s);
 if(new URLSearchParams(location.search).has('en')){
   document.documentElement.lang='en';document.documentElement.dir='ltr';
@@ -13,7 +13,7 @@ ctx.scale(2,2);
 const images={},sounds={},lastPlayed={};
 let ac,muted=false;
 const assets=Promise.all(['anar','1','2','3','Sugar1','Black1','Black2','Red1','Red2','Red3'].map(async name=>{
-  const img=new Image();img.src=name+'.png';images[name]=img;await img.decode();
+  const img=new Image();img.src=name+'.png'+(name==='anar'?'?v=2':'');images[name]=img;await img.decode();
 }));
 assets.catch(()=>{$('#start').textContent=t('بارگذاری دوباره','Reload');$('#start').onclick=()=>location.reload()});
 function audio(){
@@ -107,7 +107,7 @@ async function begin(){
   const btn=$('#ended').hidden?start:$('#again'),caption=btn.textContent;
   btn.disabled=true;btn.textContent=t('یک لحظه…','Loading…');
   let session;
-  try{[session]=await Promise.all([api('round',{}).catch(()=>null),assets])}
+  try{[session]=await Promise.all([api('round?v=2',{}).catch(()=>null),assets])}
   catch{location.reload();return}
   btn.disabled=false;btn.textContent=caption;
   token=session?.ticket||'';moves=[];particles=[];target=128;

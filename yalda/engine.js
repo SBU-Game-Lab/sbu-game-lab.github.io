@@ -2,7 +2,9 @@
 // A frame of input (30 Hz) stores a horizontal target. Zero releases the trigger.
 export const LIMIT = 5400, CHARGE = 5, W = 360, H = 640, Y = 579;
 const clamp = (x,l,h) => Math.min(h,Math.max(l,x));
-export function round(seed, emit=()=>{}) {
+export function round(seed, emit=()=>{}, legacy=false) {
+  // Existing tickets replay with the spread and spawn timing used when issued.
+  const fan=legacy?[-5,-2.5,0,2.5,5]:[-2.5,0,2.5];
   const rand=()=>{ seed=(Math.imul(seed,1664525)+1013904223)>>>0; return seed/4294967296 };
   const g={x:180,hearts:3,guard:0,frame:0,done:false,score:0,burst:0,charge:0,shots:[],enemies:[],coins:[]};
   let tick=0, spawn=35, shot=0;
@@ -18,12 +20,13 @@ export function round(seed, emit=()=>{}) {
     if(tick>=spawn) {
       const kind=tick===35?1:rand()<.22+ramp*.35?3:rand()<.66?2:1;
       enemy(kind,tick===35?180:32+rand()*296,-30,tick===35?0:(rand()<.5?-1:1)*(1+rand()*1.1),1.6);
-      spawn=tick+Math.floor((119+rand()*40)*(1-.55*ramp));
+      const pressure=legacy?0:.05*clamp((tick-1800)/9000,0,1);
+      spawn=tick+Math.floor((119+rand()*40)*(1-.55*ramp)*(1-pressure));
     }
     if(g.burst) g.burst--;
     if((input||g.burst)&&tick>=shot) {
       shot=tick+(g.burst?7:9);
-      for(const vx of g.burst?[-5,-2.5,0,2.5,5]:[0])
+      for(const vx of g.burst?fan:[0])
         g.shots.push({x:g.x,y:Y-36,vx,vy:-10+Math.abs(vx)*.25});
       emit('shoot',g.x,Y-36);
     }
