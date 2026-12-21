@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شوگر راش • چالش یلدا | SBU Game Lab</title>
+<meta name="theme-color" content="#210c1c">
+<meta property="og:title" content="چالش یلدای شوگر راش • گیم‌لب شهید بهشتی">
+<meta property="og:description" content="با آب‌انار بال‌دار سکه جمع کن و بین پنج نفر اول شب یلدا باش! رایگان و بدون نصب.">
+<meta property="og:image" content="https://sbu-game-lab.github.io/yalda/anar.png">
+<link rel="icon" href="anar.png"><link rel="stylesheet" href="../assets/fonts/fonts.css"><link rel="stylesheet" href="game.css">
+</head>
+<body>
+<main>
+<div id="field">
+<canvas width="720" height="1280" aria-label="Sugar Rush"></canvas>
+<section id="menu">
+<nav><a class="small" id="home" href="../#games" dir="ltr">SBU Game Lab</a><a class="small" id="language" href="?en">EN</a></nav>
+<div class="title"><b dir="ltr">SUGAR RUSH</b><h1 data-en="Happy Yalda!">یلدات مبارک!</h1></div>
+<div class="hero"><img src="anar.png" alt=""><i>✦</i><i>✦</i><i>✧</i></div>
+<div class="choices">
+<button class="gold" id="start" data-en="Play now">شروع بازی</button>
+<button class="plain" id="ranks" data-en="Top five">پنج نفر برتر</button>
+</div>
+<p class="hint" data-en="Hold and drag to shoot and dodge. Catch 5 coins for a burst of seeds!">نگه دار و به چپ و راست بکش تا شلیک کنی.<br>با هر ۵ سکه، انارباران می‌کنی!</p>
+</section>
+<div id="hud" hidden>
+<button class="round" id="pause" aria-label="توقف"><svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+<div id="tip"></div>
+</div>
+<div id="layer" hidden>
+<section id="panel">
+<div id="paused" hidden><h2 data-en="Paused">بازی متوقف شد</h2>
+<button class="gold" id="resume" data-en="Resume">ادامهٔ بازی</button>
+<button class="plain" id="sound" data-en="Sound">صدا</button>
+<button class="plain" id="exit" data-en="End run">پایان دور</button></div>
+<div id="ended" hidden>
+<h2 id="result"></h2>
+<strong id="total"></strong>
+<p id="best"></p>
+<form id="send" hidden>
+<label for="nick" data-en="Public nickname for the leaderboard">نام مستعار برای نمایش عمومی در جدول</label>
+<div><input id="nick" dir="auto" placeholder="نام مستعار" minlength="2" maxlength="18" required autocomplete="off"><button data-en="Submit">ثبت امتیاز</button></div>
+</form>
+<p id="note" role="status"></p>
+<button class="gold" id="again" data-en="Play again">دوباره بازی کن</button>
+<button class="plain" id="see" data-en="Top five">پنج نفر برتر</button>
+<button class="bare" id="back" data-en="Main menu">منوی اصلی</button>
+</div>
+<div id="scores" hidden>
+<h2 data-en="Yalda top five">پنج نفر برتر یلدا</h2>
+<div data-leaders aria-live="polite"></div>
+<button class="gold" id="return" data-en="Back">برگشت</button>
+</div>
+</section>
+</div>
+</div>
+</main>
+<script type="module" src="game.js"></script>
+</body></html>
