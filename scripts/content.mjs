@@ -89,7 +89,7 @@ export const games = [
   {
     id: "nyx",
     title: "Nyx",
-    images: ["nyx.jpg"],
+    images: ["nyx-arena.png"],
     source: null,
     fa: {
       genre: "اکشن و بقا · فانتزی تاریک",
