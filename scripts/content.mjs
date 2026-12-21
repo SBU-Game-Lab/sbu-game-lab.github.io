@@ -87,6 +87,22 @@ export const copy = {
 
 export const games = [
   {
+    id: "nyx",
+    title: "Nyx",
+    images: ["nyx.jpg"],
+    source: null,
+    fa: {
+      genre: "اکشن و بقا · فانتزی تاریک",
+      description: "در میدان نبردی از دنیای فانتزی تاریک، هر موج شیاطین از موج قبلی مرگبارتر است. در هوا پیاپی حمله کنید، ضربه‌های دشمن را دفع کنید و با حرکات چابک زنده بمانید.",
+      size: "حدود ۵۲ مگابایت",
+    },
+    en: {
+      genre: "Arena survival · Dark fantasy",
+      description: "Survive relentless waves of demons in a dark fantasy arena. Chain aerial attacks, deflect incoming strikes, and master agile movement to stay alive as each wave grows deadlier.",
+      size: "About 52 MB",
+    },
+  },
+  {
     id: "arena",
     title: "Arena",
     images: ["arena.webp"],

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nyx</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #100e18; }
+    #game { position: fixed; inset: 0; display: grid; place-items: center; }
+    #unity-canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
+    #loading { position: absolute; width: min(80%, 320px); text-align: center; color: #eee; font: 16px system-ui, sans-serif; }
+    progress { width: 100%; accent-color: #dbb26e; }
+  </style>
+</head>
+<body>
+  <main id="game">
+    <canvas id="unity-canvas" tabindex="0" aria-label="Nyx game"></canvas>
+    <div id="loading" role="status"><p id="status">Loading</p><progress id="progress" max="1" value="0"></progress></div>
+  </main>
+  <script>
+    const canvas = document.querySelector("#unity-canvas");
+    const loading = document.querySelector("#loading");
+    const progress = document.querySelector("#progress");
+    const config = {
+      dataUrl: "Build/NyxWebRelease.data",
+      frameworkUrl: "Build/NyxWebRelease.framework.js",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "DefaultCompany",
+      productName: "LightSouls",
+      productVersion: "1.0",
+      matchWebGLToCanvasSize: true
+    };
+    const loader = document.createElement("script");
+    loader.src = "Build/NyxWebRelease.loader.js";
+    loader.onload = async () => {
+      try {
+        const response = await fetch("Build/NyxWebRelease.wasm.bytes");
+        if (!response.ok) throw new Error("Unable to load Nyx (" + response.status + ")");
+        const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
+        const wasm = await new Response(stream, {headers: {"Content-Type": "application/wasm"}}).blob();
+        config.codeUrl = URL.createObjectURL(wasm);
+        await createUnityInstance(canvas, config, value => {
+          progress.value = value;
+        });
+        loading.hidden = true;
+        canvas.focus();
+      } catch (error) {
+        document.querySelector("#status").textContent = String(error);
+      } finally {
+        if (config.codeUrl) URL.revokeObjectURL(config.codeUrl);
+      }
+    };
+    loader.onerror = () => { document.querySelector("#status").textContent = "Unable to load the game."; };
+    document.body.appendChild(loader);
+    canvas.addEventListener("pointerdown", () => canvas.focus());
+    canvas.addEventListener("contextmenu", event => event.preventDefault());
+  </script>
+</body>
+</html>

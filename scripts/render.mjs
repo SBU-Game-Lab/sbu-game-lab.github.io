@@ -7,8 +7,8 @@ const root = fileURLToPath(new URL('../',import.meta.url));
 const origin = 'https://sbu-game-lab.github.io/';
 const e = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const local = id => existsSync(join(root,'runtime',id,'index.html'));
-const playable = game => local(game.id) || ['project-eclipse','sugar-rush','arena'].includes(game.id);
-const stock = ['arena','project-eclipse','ashenheim','sugar-rush','blade-and-bow','berserk-survivors'];
+const playable = game => local(game.id) || ['project-eclipse','sugar-rush','arena','nyx'].includes(game.id);
+const stock = ['arena','project-eclipse','nyx','ashenheim','sugar-rush','blade-and-bow','berserk-survivors'];
 const chronologicalEvents = [...events].sort((a,b)=>a.date.localeCompare(b.date));
 const projects = [...games].sort((a,b)=>(stock.indexOf(a.id)+1||1000)-(stock.indexOf(b.id)+1||1000));
 const section = (lang,id='') => (lang==='en'?'en/':'')+(id?'play/'+id+'/':'');
@@ -50,6 +50,7 @@ function markup(lang,inline=false,active=''){
   const chapter=`<a href="#home" class="chapter" title="${topLabel}" aria-label="${topLabel}">
     <svg class="dial" aria-hidden="true" viewBox="0 0 46 46"><circle cx="23" cy="23" r="21.5"/><circle pathLength="100" cx="23" cy="23" r="21.5"/></svg>
     ${['pad','alien','calendar','trophy','up'].map(ic).join('')}</a>`;
+  const privateSource = `<small>${choose('به انتخاب سازنده، مخزن گیت‌هاب این بازی خصوصی است.','The developer has chosen to keep the GitHub repository private.')}</small>`;
   const player=(game)=>{
     const info=game[lang],src=runtimeURL(game,base,inline);
     return `<div class="player-content" data-id="${game.id}">
@@ -61,8 +62,8 @@ function markup(lang,inline=false,active=''){
         <span class="waiting" hidden>${t.gameStarting}</span>
       </div>
       <div class="player-actions"><a class="plain" ${external} href="${src}">${t.newTab}</a><button class="plain" data-full hidden>${ic('zoom')}${t.full}</button>
-        <a class="plain" ${external} href="${game.source}">${ic('github')}${t.source}</a></div>
-      <div class="how"><strong>${t.keyboard}</strong><p>${e(info.controls||info.description)}</p></div>
+        ${game.source ? `<a class="plain" ${external} href="${game.source}">${ic('github')}${t.source}</a>` : privateSource}</div>
+      <div class="how">${info.controls ? `<strong>${t.keyboard}</strong>` : ''}<p>${e(info.controls||info.description)}</p></div>
     </div>`;
   };
   if(active) return header+`<main id="content" class="player-page"><a class="plain" href="${home}#${active}">${t.back}</a>${player(games.find(g=>g.id===active))}</main>`+footer;
@@ -97,7 +98,7 @@ function markup(lang,inline=false,active=''){
         <h3 lang="en" dir="ltr">${e(game.title)}</h3>
         <p>${e(d.description)}</p>
         <div class="actions">${play?btn(t.play,url,'play','primary','data-open="'+game.id+'"'):''}
-        ${btn(t.source,game.source,'github','secondary',external+' aria-label="'+e(t.source+' · '+game.title)+'"')}</div>
+        ${game.source ? btn(t.source,game.source,'github','secondary',external+' aria-label="'+e(t.source+' · '+game.title)+'"') : privateSource}</div>
       </div>
     </article>`;
   }).join('\n');
