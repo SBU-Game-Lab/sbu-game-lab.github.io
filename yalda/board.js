@@ -31,7 +31,9 @@ export async function refresh(){
   catch{if(id===serial)target.textContent=t('ارتباط با جدول برقرار نشد. کمی بعد دوباره امتحان کن.','Scores unavailable. Please try again later.')}
 }
 if(document.querySelector('#yalda [data-leaders]')){
-  const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting)refresh()});
+  let visible=false;
+  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)refresh()});
+  setInterval(()=>{if(visible&&!document.hidden)refresh()},30000);
   observer.observe(document.querySelector('#yalda'));
   window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
 }

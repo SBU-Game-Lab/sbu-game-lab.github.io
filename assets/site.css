@@ -333,3 +333,21 @@ main:has(.intro){overflow-x:clip}
 [data-id="sugar-rush"] .preview img{object-position:center bottom}
 #sugar-rush .shot img{transform-origin:center bottom}
 #sugar-rush .shot .zoom{top:12px;bottom:auto;right:12px}
+
+/* Seasonal Sugar Rush entry */
+.yalda-art{isolation:isolate;background:#430d20;align-items:center;justify-content:center}
+.yalda-art img:first-child{position:absolute;inset:0;object-position:50% 20%;filter:brightness(.75);z-index:-1}
+.yalda-art img:last-child{width:53%;height:84%;object-fit:contain;filter:drop-shadow(0 10px 6px #2602179c);transform:rotate(-9deg);transition:transform .28s}
+a:hover .yalda-art img:last-child{transform:rotate(5deg) scale(1.05)}
+#yalda .yalda-art{aspect-ratio:6/5}
+#yalda .yalda-art img:last-child{width:61%;height:65%}
+#yalda .category,.yalda-board h4,.yalda-board strong{color:#ffcb83}
+#yalda .primary,.btn.primary.yalda-btn{background:#ffcb83;color:#2d101a}
+#yalda .primary:hover,.btn.primary.yalda-btn:hover{background:#ffdfa9}
+.yalda-board{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.yalda-board h4,.yalda-board [data-leaders] div{display:flex;align-items:center;gap:12px}
+.yalda-board h4{margin:0 0 8px;font-size:1.13rem}
+.yalda-board [data-leaders]{color:#ded9ed}
+.yalda-board [data-leaders] div{padding:5px 0}
+.yalda-board [data-leaders] span{flex:1;text-align:start}
+.yalda-board b{color:var(--lav)}
