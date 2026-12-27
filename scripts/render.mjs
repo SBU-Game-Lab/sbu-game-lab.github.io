@@ -1,3 +1,4 @@
+import {yaldaResults} from '../yalda/results.mjs';
 import {readFileSync as file,writeFileSync as write,existsSync,mkdirSync} from 'node:fs';
 import {dirname,join,resolve,extname} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -79,25 +80,31 @@ function markup(lang,inline=false,active=''){
 
   const yalda=(inline?origin:base)+'yalda/'+(fa?'':'?en');
   const cover=`<div class="game-image yalda-art"><img alt="" ${inline?'data-file':'src'}="${base}yalda/night.jpg"><img alt="" ${inline?'data-file':'src'}="${base}yalda/anar.png${inline?'':'?v=2'}"></div>`;
-  const special=`<article id="yalda" class="project" data-type="web">
-    <a class="picture" href="${yalda}" aria-label="Sugar Rush · Yalda">${cover}</a>
-    <div class="project-body">
-      <div class="category">${choose('ویژهٔ شب یلدا · رایگان','Yalda Night special · Free')}</div>
-      <h3 lang="en" dir="ltr">Sugar Rush · Yalda</h3>
-      <p>${choose('با آب‌انار بال‌دار از قوطی‌ها جاخالی بده و سکه جمع کن. هر پنج سکه، یک انارباران سه‌تایی! تا پایان سه دقیقه چند سکه می‌گیری؟','Dodge bouncing cans with a winged Persian glass of pomegranate juice. Every five coins unleash a three-seed burst. How many can you catch in three minutes?')}</p>
-      <div class="actions">${btn(choose('شروع چالش','Play challenge'),yalda,'play','primary')}</div>
-      <div class="yalda-board"><h4>${ic('trophy')}${choose('پنج نفر برتر یلدا','Yalda top five')}</h4>
-        ${inline?btn(choose('نمایش جدول','Leaderboard'),yalda+'#scores','trophy'):'<div data-leaders aria-live="polite"></div>'}</div>
-    </div>
-  </article>`;
-  const ribbon=`<a class="tile" href="${yalda}" aria-label="Sugar Rush · Yalda">${cover}<span dir="ltr">Sugar Rush · Yalda</span></a>`+projects.map(game=>`<a class="tile" href="#${game.id}" aria-label="${e(game.title)}">${art(game)}<span dir="ltr">${e(game.title)}</span></a>`).join('');
+  const challenges=`<section class="wrap challenges" id="challenges" aria-labelledby="challenges-title">
+    <div class="eyebrow">${ic('spark')} CHALLENGES</div>
+    <h2 id="challenges-title">${choose('آرشیو چالش‌ها','Challenge archive')}</h2>
+    <article id="yalda" class="challenge">
+      <div class="challenge-intro">
+        <a href="${yalda}" aria-label="${choose('بازی تمرینی یلدا','Play Yalda for fun')}">${cover}</a>
+        <div class="category">${choose('آذر ۱۴۰۵ · پایان‌یافته','December 2026 · Completed')}</div>
+        <h3 lang="en" dir="ltr">Sugar Rush · Yalda</h3>
+        <a class="plain" href="${yalda}">${ic('play')}${choose('بازی بدون ثبت امتیاز','Play without ranking')}</a>
+      </div>
+      <table class="standings">
+        <caption>${ic('trophy')} ${choose('پنج نفر برتر شب یلدا','Yalda Night · Final top five')}</caption>
+        <thead><tr><th scope="col">${choose('رتبه','Rank')}</th><th scope="col">${choose('بازیکن','Player')}</th><th scope="col">${choose('امتیاز','Score')}</th></tr></thead>
+        <tbody>${yaldaResults.map(({name,score},i)=>`<tr><td><span>${dates(lang).format(i+1)}</span></td><th scope="row"><bdi>${e(name)}</bdi></th><td>${dates(lang).format(score)}</td></tr>`).join('')}</tbody>
+      </table>
+    </article>
+  </section>`;
+  const ribbon=projects.map(game=>`<a class="tile" href="#${game.id}" aria-label="${e(game.title)}">${art(game)}<span dir="ltr">${e(game.title)}</span></a>`).join('');
   const hero=`<section class="intro" id="home" aria-labelledby="hero">
     <div class="hero-layout">${figures}
       <div class="hero-type">
         <div class="overline">${ic('spark')}<span>${t.university}</span>${ic('spark')}</div>
         <h1 id="hero">${fa?'<em>گیم‌لب</em> شهید بهشتی':'SBU <em>Game Lab</em>'}</h1>
         <p>${t.intro}</p>
-        <div class="actions">${btn(choose('چالش یلدا','Yalda challenge'),yalda,'play','primary yalda-btn')}${btn(t.explore,'#games','pad')}</div>
+        <div class="actions">${btn(t.explore,'#games','pad','primary')}${btn(t.browseEvents,'#events','calendar')}</div>
       </div>
     </div>
     <div class="film" role="region" aria-label="${t.games}"><div class="reel" dir="ltr">${ribbon}</div></div>
@@ -123,7 +130,7 @@ function markup(lang,inline=false,active=''){
       <div>${sections('GAME LIBRARY','PROJECTS')}<h2 id="game-title">${t.games}</h2></div>
       <div class="filters" role="group" aria-label="${t.games}">${filters.map(([id,label],i)=>`<button data-filter="${id}" aria-pressed="${!i}">${label}</button>`).join('')}</div>
     </div>
-    <div class="project-list">${special}${cards}</div>
+    <div class="project-list">${cards}</div>
   </section>`;
   const jam=`<section id="jam" aria-labelledby="jam-title">
     <div class="jam wrap">
@@ -163,7 +170,7 @@ function markup(lang,inline=false,active=''){
   const modals=`<dialog class="viewbox" aria-label="${t.poster}"><div class="dialog-bar"><div id="caption"></div><button data-close class="square" aria-label="${t.close}">${ic('cross')}</button></div><img id="expanded" alt=""><div class="dialog-bar"><span id="counter"></span>${duo('step')}</div></dialog>
     <dialog class="playbox" aria-label="${t.runtimeTitle}"><button data-close class="square" aria-label="${choose('بستن','Close')}">${ic('cross')}</button><div class="insert"></div></dialog>
     ${projects.filter(playable).map(g=>`<template id="player-${g.id}">${player(g)}</template>`).join('')}`;
-  return header+'<main id="content">'+hero+library+jam+archive+contests+'</main>'+footer+chapter+modals;
+  return header+'<main id="content">'+hero+library+jam+archive+contests+challenges+'</main>'+footer+chapter+modals;
 }
 function wrap(lang,mode='',active=''){
  const single=mode==='single',fa=lang==='fa',t=copy[lang],base=single?'./':'../'.repeat(section(lang,active).split('/').length-1)||'./';
@@ -188,9 +195,9 @@ ${single?'':`<link rel="canonical" href="${origin+section(lang,active)}">
 <link rel="alternate" href="${origin+section(other(lang),active)}" hreflang="${other(lang)}">
 <meta property="og:image" content="${origin}assets/images/logo.png">`}
 ${single?`<style>${licenses}
-${load('assets/fonts/fonts.css').replace(/url\(\.\/([^)]+)\)/g,(_,name)=>'url('+data('assets/fonts/'+name)+')')}\n${load('assets/site.css')}</style>`:`<link href="${base}assets/fonts/fonts.css" rel="stylesheet"><link href="${base}assets/site.css${active?'?v=sugar-gallery-2':'?v=yalda-1'}" rel="stylesheet">`}
+${load('assets/fonts/fonts.css').replace(/url\(\.\/([^)]+)\)/g,(_,name)=>'url('+data('assets/fonts/'+name)+')')}\n${load('assets/site.css')}</style>`:`<link href="${base}assets/fonts/fonts.css" rel="stylesheet"><link href="${base}assets/site.css?v=challenges-1" rel="stylesheet">`}
 </head><body data-lang="${lang}"><div id="site">${body}</div>
-${single?'<script>window.localArt='+JSON.stringify(assets)+';<\/script><script>'+load('assets/site.js')+'<\/script>':`<script src="${base}assets/site.js"><\/script>`}${single||active?'':'<script type="module" src="'+base+'yalda/board.js"></script>'}
+${single?'<script>window.localArt='+JSON.stringify(assets)+';<\/script><script>'+load('assets/site.js')+'<\/script>':`<script src="${base}assets/site.js"><\/script>`}
 </body></html>`;
 }
 for(const lang of ['fa','en']){

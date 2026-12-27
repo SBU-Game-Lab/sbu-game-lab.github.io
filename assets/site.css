@@ -334,20 +334,38 @@ main:has(.intro){overflow-x:clip}
 #sugar-rush .shot img{transform-origin:center bottom}
 #sugar-rush .shot .zoom{top:12px;bottom:auto;right:12px}
 
-/* Seasonal Sugar Rush entry */
-.yalda-art{isolation:isolate;background:#430d20;align-items:center;justify-content:center}
+/* Completed challenges */
+.challenges{border-top:1px solid var(--rule);padding-block:var(--section)}
+.challenge{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:clamp(36px,7vw,100px);margin-top:42px}
+.challenge-intro{min-width:0}
+.challenge-intro h3{margin:5px 0 16px}
+[dir=rtl] .challenge-intro h3{text-align:right}
+.challenge-intro .plain{color:var(--lav);font-size:1rem}
+.challenge-intro .plain:hover{text-decoration:underline}
+.yalda-art{isolation:isolate;background:#430d20;align-items:center;justify-content:center;border-radius:16px;margin-bottom:22px}
 .yalda-art img:first-child{position:absolute;inset:0;object-position:50% 20%;filter:brightness(.75);z-index:-1}
-.yalda-art img:last-child{width:53%;height:84%;object-fit:contain;filter:drop-shadow(0 10px 6px #2602179c);transform:rotate(-9deg);transition:transform .28s}
-a:hover .yalda-art img:last-child{transform:rotate(5deg) scale(1.05)}
-#yalda .yalda-art{aspect-ratio:6/5}
-#yalda .yalda-art img:last-child{width:61%;height:65%}
-#yalda .category,.yalda-board h4,.yalda-board strong{color:#ffcb83}
-#yalda .primary,.btn.primary.yalda-btn{background:#ffcb83;color:#2d101a}
-#yalda .primary:hover,.btn.primary.yalda-btn:hover{background:#ffdfa9}
-.yalda-board{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
-.yalda-board h4,.yalda-board [data-leaders] div{display:flex;align-items:center;gap:12px}
-.yalda-board h4{margin:0 0 8px;font-size:1.13rem}
-.yalda-board [data-leaders]{color:#ded9ed}
-.yalda-board [data-leaders] div{padding:5px 0}
-.yalda-board [data-leaders] span{flex:1;text-align:start}
-.yalda-board b{color:var(--lav)}
+.yalda-art img:last-child{width:53%;height:84%;object-fit:contain;filter:drop-shadow(0 10px 6px #2602179c);transform:rotate(-9deg)}
+.standings{border-collapse:collapse;width:100%;font-size:1.14rem;font-variant-numeric:tabular-nums}
+.standings caption{text-align:start;font-weight:750;font-size:1.45rem;padding-bottom:15px}
+.standings caption .ic{color:#ffcb83;margin-inline-end:6px}
+.standings :is(td,th){padding:12px 10px;text-align:start;border-bottom:1px solid var(--rule)}
+.standings :is(td,th):last-child{text-align:end}
+.standings thead th{color:var(--muted);font-size:.96rem;font-weight:500}
+.standings tbody th{font-weight:620;overflow-wrap:anywhere}
+.standings tbody td:first-child{width:20%}
+.standings td span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;font-weight:700;background:var(--bg2)}
+.standings tr:first-child td span{background:#ffcb83;color:#291707}
+.standings tr:nth-child(2) td span{background:#cbd2e2;color:#151c2d}
+.standings tr:nth-child(3) td span{background:#d69978;color:#2e1209}
+.standings tbody tr:first-child{color:#ffcf8f}
+.chapter[data-current=challenges]:not(:hover,:focus-visible) .ic-trophy{opacity:1;transform:none}
+@media(min-width:801px) and (max-width:1180px){
+  nav{gap:1.5vw;white-space:nowrap}nav a{font-size:.93rem}
+  .topbar{grid-template-columns:auto 1fr auto;gap:12px}nav{justify-content:center}
+}
+@media(min-width:801px) and (max-width:915px){.topbar .repo{display:none}.topbar .lang{padding-inline:10px}}
+@media(max-width:800px){
+  .challenge{grid-template-columns:1fr;gap:32px;margin-top:24px}
+  .standings :is(td,th){padding:8px 4px}
+  .standings caption{font-size:1.25rem}
+}

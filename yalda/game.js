@@ -4,10 +4,10 @@ if(new URLSearchParams(location.search).has('en')){
   document.documentElement.lang='en';document.documentElement.dir='ltr';
   document.title='Sugar Rush • Yalda | SBU Game Lab';
   document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset.en);
-  $('#language').textContent='فارسی';$('#language').href='./';$('#home').href='../en/#games';
-  $('#nick').placeholder='Nickname';$('#pause').ariaLabel='Pause';
+  $('#language').textContent='فارسی';$('#language').href='./';$('#home').href='../en/#challenges';
+  $('#pause').ariaLabel='Pause';
 }
-const {api,refresh,t,num}=await import('./board.js');
+const {display,t,num}=await import('./board.js?v=archive');
 const canvas=$('canvas'),ctx=canvas.getContext('2d');
 ctx.scale(2,2);
 const images={},sounds={},lastPlayed={};
@@ -32,7 +32,7 @@ function play(name){
   gain.gain.value=name==='shoot'?.055:name==='hit'?.09:.26;
   s.buffer=sounds[name];s.playbackRate.value=.95+Math.random()*.1;s.connect(gain);gain.connect(ac.destination);s.start();
 }
-let g,mode='menu',token='',moves=[],particles=[],pointer=null,target=128,keys=new Set(),last=0,lag=0,prev;
+let g,mode='menu',particles=[],pointer=null,target=128,keys=new Set(),last=0,lag=0,prev;
 function emit(name,x,y){
   play(name==='hurt'?'hit':name);
   if(name==='shoot')return;
@@ -90,7 +90,7 @@ function frame(now){
     const dx=Number(keys.has('ArrowRight')||keys.has('KeyD'))-Number(keys.has('ArrowLeft')||keys.has('KeyA'));
     if(dx)target=Math.max(1,Math.min(255,target+dx*8));
     const input=pointer!==null||keys.size?target:0;
-    moves.push(input);g.advance(input);lag-=1000/30;
+    g.advance(input);lag-=1000/30;
     particles=particles.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;return --p.life>0});
   }
   draw();
@@ -106,16 +106,15 @@ async function begin(){
   mode='loading';audio();play('click');
   const btn=$('#ended').hidden?start:$('#again'),caption=btn.textContent;
   btn.disabled=true;btn.textContent=t('یک لحظه…','Loading…');
-  let session;
-  try{[session]=await Promise.all([api('round?v=2',{}).catch(()=>null),assets])}
+  try{await assets}
   catch{location.reload();return}
   btn.disabled=false;btn.textContent=caption;
-  token=session?.ticket||'';moves=[];particles=[];target=128;
-  g=round(session?.seed??Math.floor(Math.random()*4294967296),emit);ready();
+  particles=[];target=128;
+  g=round(Math.floor(Math.random()*4294967296),emit);ready();
 }
 function ready(){
   screen('ready');draw();$('#tip').hidden=false;
-  $('#tip').textContent=(token?'':t('تمرینی، بدون ثبت رکورد • ','Practice, no ranking • '))+t('برای شلیک نگه دار و بکش','Hold and drag to fire');
+  $('#tip').textContent=t('برای شلیک نگه دار و بکش','Hold and drag to fire');
 }
 function point(e){
   const r=canvas.getBoundingClientRect();
@@ -141,31 +140,14 @@ function soundLabel(){$('#sound').textContent=muted?t('صدا خاموش','Sound
 $('#sound').onclick=()=>{muted=!muted;soundLabel();play('click')};
 $('#pause').onclick=pause;$('#resume').onclick=ready;$('#exit').onclick=()=>screen('menu');
 start.onclick=$('#again').onclick=begin;$('#back').onclick=()=>screen('menu');
-function scores(){prev=mode;screen('scores');refresh()}
+function scores(){prev=mode;screen('scores');display()}
 $('#see').onclick=$('#ranks').onclick=scores;$('#return').onclick=()=>screen(prev);
 if(location.hash==='#scores')scores();
-setInterval(()=>{if(mode==='scores'&&!document.hidden)refresh()},30000);
-const form=$('#send'),nick=$('#nick'),note=$('#note');
 function finish(){
   screen('ended');play('lose');
   let best=g.score;
-  try{best=Math.max(best,Number(localStorage.yaldaBest)||0);localStorage.yaldaBest=best;nick.value=localStorage.yaldaNick||''}catch{}
+  try{best=Math.max(best,Number(localStorage.yaldaBest)||0);localStorage.yaldaBest=best;}catch{}
   $('#result').textContent=g.hearts?t('تا آخر شب موندی!','You made it!'):t('پایان بازی','Game over');
   $('#total').textContent=num(g.score)+t(' سکه',' coins');
   $('#best').textContent=t('بهترین رکورد این دستگاه • ','Device best • ')+num(best);
-  form.hidden=!token||!g.score;
-  note.textContent=!token?t('دور تمرینی بود. برای جدول، با اینترنت دوباره بازی کن.','Practice only. Reconnect for ranked play.'):g.score?'':t('برای ثبت رکورد حداقل یک سکه بگیر.','Catch a coin to rank.');
 }
-form.onsubmit=async e=>{
-  e.preventDefault();const name=nick.value.trim(),current=g;
-  const submit=form.querySelector('button');submit.disabled=true;
-  note.textContent=t('در حال بررسی رکورد…','Checking score…');
-  try{
-    const r=await api('scores',{name,ticket:token,moves:btoa(String.fromCharCode(...moves))});
-    if(current!==g)return;
-    try{localStorage.yaldaNick=name}catch{}
-    form.hidden=true;note.textContent=r.top.some(a=>a.name===name&&a.score===g.score)?t('بین پنج نفر برتری!','You made the top five!'):t('امتیازت تأیید شد. فقط پنج رکورد اول نمایش داده می‌شود.','Verified. Only the top five scores are shown.');
-  }catch(err){
-    if(current===g)note.textContent=err.message==='422'?t('نام ۲ تا ۱۸ حرفی با حروف فارسی یا انگلیسی بنویس.','Use 2–18 letters or digits, including a letter.'):err.message==='410'?t('این دور منقضی یا قبلاً ثبت شده.','This run expired or was already submitted.'):t('ثبت نشد، دوباره امتحان کن.','Could not submit. Try again.');
-  }finally{submit.disabled=false}
-};
